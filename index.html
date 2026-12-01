@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог товаров</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <h1>Каталог товаров</h1>
+    <p>Поиск, фильтры, избранное и добавление своих товаров</p>
+  </header>
+
+  <main class="container">
+  <section class="panel filters">
+    <form id="search-form" role="search">
+      <input type="search" id="search" placeholder="Поиск по названию" aria-label="Поиск по названию">
+      <button type="submit">Найти</button>
+    </form>
+
+    <label>Категория:
+      <select id="category-filter">
+        <option value="">Все</option>
+      </select>
+    </label>
+
+    <label>Сортировка:
+      <select id="sort">
+        <option value="">Без сортировки</option>
+        <option value="price-asc">Цена: по возрастанию</option>
+        <option value="price-desc">Цена: по убыванию</option>
+        <option value="rating-asc">Рейтинг: по возрастанию</option>
+        <option value="rating-desc">Рейтинг: по убыванию</option>
+      </select>
+    </label>
+
+    <label class="toggle"><input type="checkbox" id="only-favorites"> Только избранное (<span id="favorites-count">0</span>)</label>
+
+    <button type="button" id="reset">Сбросить фильтры</button>
+  </section>
+
+  <details class="panel add-panel">
+    <summary>Добавить товар</summary>
+    <form id="add-form" novalidate>
+      <div class="field">
+        <label for="title">Название</label>
+        <input type="text" id="title" name="title">
+        <p class="error" data-error="title"></p>
+      </div>
+      <div class="field">
+        <label for="price">Цена, ₽</label>
+        <input type="number" id="price" name="price" step="0.01">
+        <p class="error" data-error="price"></p>
+      </div>
+      <div class="field">
+        <label for="category">Категория</label>
+        <select id="category" name="category">
+          <option value="">Выберите категорию</option>
+        </select>
+        <p class="error" data-error="category"></p>
+      </div>
+      <div class="field">
+        <label for="description">Описание</label>
+        <textarea id="description" name="description" rows="3"></textarea>
+        <p class="error" data-error="description"></p>
+      </div>
+      <button type="submit" id="add-button">Добавить</button>
+      <p class="error" id="add-error"></p>
+      <p class="success" id="add-success"></p>
+    </form>
+  </details>
+
+  <p id="counter" class="counter" aria-live="polite"></p>
+
+  <div id="categories-error" class="message" hidden>
+    <span class="error">Не удалось загрузить категории.</span>
+    <button type="button" id="categories-retry">Повторить</button>
+  </div>
+
+  <div id="product-list" class="list"></div>
+
+  <p id="empty" class="message" hidden>Ничего не найдено</p>
+  <p id="loading" class="message" hidden>Загрузка...</p>
+  <div id="load-error" class="message" hidden>
+    <p class="error" id="load-error-text"></p>
+    <button type="button" id="retry">Повторить</button>
+  </div>
+
+  <button type="button" id="load-more" hidden>Загрузить ещё</button>
+  </main>
+</body>
+</html>
